@@ -1,0 +1,16 @@
+# ============================================================
+#  Railway 部署配置
+# ============================================================
+#  使用方式:
+#    1. Railway Dashboard → New Project → Deploy from GitHub repo
+#    2. Railway 自动检测 package.json → 使用 npm run build
+#    3. Settings → 设置 Publish Directory 为 dist
+# ============================================================
+
+# Railway 使用 Nixpacks 自动检测 Vite 项目
+# 无需额外配置文件，仅需确保 package.json 中有 build 脚本
+
+# 如需要自定义，在 Railway → Settings → Build 中:
+#   Build Command:  npm install && npm run build
+#   Start Command:  (静态站点无需 start command)
+#   Root Directory: /

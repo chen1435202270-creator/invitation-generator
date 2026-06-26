@@ -1,0 +1,463 @@
+/* stylelint-disable */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+    /* ── 明亮模式 · 精炼设计令牌 ── */
+    --background: 240 10% 97%;
+    --foreground: 224 20% 16%;
+    --card: 0 0% 100%;
+    --card-foreground: 224 20% 16%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 20% 16%;
+    --primary: 217 91% 52%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 5% 93%;
+    --secondary-foreground: 224 20% 16%;
+    --muted: 240 5% 93%;
+    --muted-foreground: 220 8% 46%;
+    --accent: 217 91% 52% / 0.08;
+    --accent-foreground: 217 91% 44%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 6% 88%;
+    --input: 240 6% 88%;
+    --ring: 217 91% 52%;
+    --chart-1: 217 91% 52%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    --success: 142 71% 40%;
+    --warning: 38 92% 50%;
+    --info: 217 91% 52%;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 224 20% 16%;
+    --sidebar-primary: 217 91% 52%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 5% 93%;
+    --sidebar-accent-foreground: 224 20% 16%;
+    --sidebar-border: 240 6% 88%;
+    --sidebar-ring: 217 91% 52%;
+    /* ── 扩展设计令牌 ── */
+    --gradient-primary: hsl(217 91% 52%);
+    --gradient-card: hsl(0 0% 100%);
+    --gradient-background: hsl(240 10% 97%);
+    --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.06);
+    --shadow-hover: 0 4px 12px 0 rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.06);
+    /* ── Liquid Glass 令牌 ── */
+    --glass-bg: rgb(255 255 255 / 0.25);
+    --glass-border: rgb(255 255 255 / 0.35);
+    --glass-blur: 16px;
+    --glass-saturate: 1.4;
+    --glass-shadow: 0 8px 32px rgb(0 0 0 / 0.06), 0 2px 8px rgb(0 0 0 / 0.04), inset 0 1px 0 rgb(255 255 255 / 0.4);
+    --glass-highlight-opacity: 0.35;
+    --glass-edge-glow-spread: 30px;
+  }
+
+  .dark {
+    /*
+     * ═══════════════════════════════════════════════════════
+     *   暗色模式 · 系统性配色方案
+     *   ───────────────────────────────────────────────────
+     *   设计参考：Stripe / Linear / Vercel 暗色系统
+     *   核心原则：
+     *   1. 背景层级递进，每层相差 3~4% 亮度
+     *   2. 主色饱和度控制在 75~85%，避免暗背景下刺眼
+     *   3. 边框用半透明白色叠加，保持通透感
+     *   4. 前景文字用 90~94% 亮度，muted 文字不低于 62%
+     *   ═══════════════════════════════════════════════════════
+     */
+    /* ── 背景层级（由深到浅） ── */
+    --background: 240 7% 12%;          /* 页面根背景，比纯黑亮 12% */
+    --card: 240 5% 16%;                /* 卡片/面板，+4% 亮度差 */
+    --popover: 240 4% 19%;             /* 弹出层，+3% 亮度差 */
+    --secondary: 240 4% 20%;           /* 次级按钮/输入框填充 */
+    --muted: 240 4% 24%;               /* hover/选中态背景，比 secondary 亮 4pp */
+    /* ── 前景文字层级 ── */
+    --foreground: 0 0% 92%;            /* 主文字，柔和白 */
+    --card-foreground: 0 0% 92%;
+    --popover-foreground: 0 0% 92%;
+    --secondary-foreground: 0 0% 86%;  /* 次级文字 */
+    --muted-foreground: 0 0% 64%;      /* 辅助文字，≥62% 保证 AA */
+    /* ── 品牌色（降低饱和度） ── */
+    --primary: 217 80% 56%;            /* 主色，饱和度 80% */
+    --primary-foreground: 0 0% 100%;
+    --accent: 217 75% 50% / 0.18;      /* 强调背景 */
+    --accent-foreground: 217 85% 72%;  /* 强调文字 */
+    --ring: 217 80% 56%;
+    /* ── 语义色 ── */
+    --destructive: 0 72% 52%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 142 55% 44%;
+    --warning: 38 80% 50%;
+    --info: 217 80% 56%;
+    /* ── 边框/分割线（半透明白色） ── */
+    --border: 0 0% 100% / 0.10;        /* 半透明白边框，更现代 */
+    --input: 240 4% 22%;               /* 输入框填充色 */
+    /* ── 图表色 ── */
+    --chart-1: 217 80% 56%;
+    --chart-2: 160 55% 48%;
+    --chart-3: 30 75% 58%;
+    --chart-4: 280 60% 62%;
+    --chart-5: 340 70% 58%;
+    /* ── 侧栏 ── */
+    --sidebar-background: 240 6% 11%;
+    --sidebar-foreground: 0 0% 88%;
+    --sidebar-primary: 217 80% 56%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 4% 20%;
+    --sidebar-accent-foreground: 0 0% 88%;
+    --sidebar-border: 0 0% 100% / 0.08;
+    --sidebar-ring: 217 80% 56%;
+    /* ── 扩展设计令牌 · 暗黑 ── */
+    --gradient-primary: hsl(217 80% 56%);
+    --gradient-card: hsl(240 5% 16%);
+    --gradient-background: hsl(240 7% 13%);
+    --shadow-card: 0 1px 0 0 rgb(255 255 255 / 0.04), 0 2px 8px rgb(0 0 0 / 0.3);
+    --shadow-hover: 0 1px 0 0 rgb(255 255 255 / 0.06), 0 4px 16px rgb(0 0 0 / 0.4);
+    /* ── Liquid Glass 令牌 · 暗黑 ── */
+    --glass-bg: rgb(255 255 255 / 0.07);       /* 微增可见度 */
+    --glass-border: rgb(255 255 255 / 0.10);   /* 更柔和的玻璃边 */
+    --glass-blur: 18px;
+    --glass-saturate: 1.6;
+    --glass-shadow: 0 1px 0 0 rgb(255 255 255 / 0.05), 0 8px 32px rgb(0 0 0 / 0.35);
+    --glass-highlight-opacity: 0.10;
+    --glass-edge-glow-spread: 36px;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /*
+   * Chrome 自动翻译防护
+   * Chrome 翻译服务通过注入 <font> 标签修改文本节点，破坏 React 虚拟 DOM 一致性，
+   * 导致组件卸载（白屏）和缩放功能永久失效。以下规则从 CSS 层面彻底阻止翻译。
+   */
+  .notranslate {
+    translate: no;
+  }
+
+  /* 强制忽略 Google 翻译注入的 font 标签样式 */
+  font._mstmutation {
+    all: unset !important;
+    display: inline !important;
+  }
+
+  font[class*="notranslate"] {
+    all: unset !important;
+    display: inline !important;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 3px;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   LIQUID GLASS — 液态玻璃样式系统
+   ─────────────────────────────────────────────────────────────
+   四层效果叠加：
+   1. backdrop-filter blur + saturate → 背景模糊虚化
+   2. SVG feDisplacementMap → 内容微折射
+   3. box-shadow 边缘散射 → 光线在玻璃边缘的色散光晕
+   4. ::before 伪元素高光 → 对角线横扫反射光
+   ═══════════════════════════════════════════════════════════════ */
+
+@layer components {
+  /* ═══ 页面背景：纯暗色基调，无渐变 ═══ */
+  .glass-bg-page {
+    background-color: hsl(var(--background));
+  }
+
+  /* ═══ 基础玻璃面板 ═══ */
+  .glass-panel {
+    position: relative;
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    border-radius: var(--radius);
+    overflow: hidden;
+    isolation: isolate;
+    transition:
+      background 300ms ease,
+      border-color 300ms ease,
+      box-shadow 300ms ease;
+  }
+
+  /* 圆角变体 */
+  .glass-panel-sm  { border-radius: calc(var(--radius) * 0.75); }
+  .glass-panel-lg  { border-radius: calc(var(--radius) * 2); }
+  .glass-panel-xl  { border-radius: calc(var(--radius) * 3); }
+
+  /* ═══ 折射变体：应用 SVG displacement 滤镜 ═══ */
+  .glass-refraction {
+    filter: url(#glass-refraction);
+  }
+
+  .glass-refraction-strong {
+    filter: url(#glass-refraction-strong);
+  }
+
+  /* ═══ 边缘散射光晕 ═══ */
+  .glass-edge-glow {
+    box-shadow:
+      var(--glass-shadow),
+      0 0 var(--glass-edge-glow-spread) rgb(255 255 255 / 0.08),
+      -1px 0 8px rgb(180 200 255 / 0.06),
+      1px 0 8px rgb(255 180 200 / 0.06);
+  }
+
+  /* ═══ 高光反射 ── ::before 伪元素 ═══ */
+  .glass-highlight::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background: rgb(255 255 255 / calc(var(--glass-highlight-opacity) * 0.4));
+    opacity: 0.7;
+    transition: opacity 400ms ease;
+  }
+
+  /* 悬停时高光增强 */
+  .glass-highlight:hover::before {
+    opacity: 1;
+  }
+
+  /* 高光动效：静态纯色，无渐变 */
+  .glass-highlight-animate::before {
+    background: rgb(255 255 255 / calc(var(--glass-highlight-opacity) * 0.3));
+  }
+
+  /* ═══ 组合预设：完整玻璃卡片 ═══ */
+  .glass-card {
+    @apply glass-panel glass-highlight glass-panel-lg;
+  }
+
+  .glass-card-edge {
+    @apply glass-panel glass-highlight glass-edge-glow glass-panel-lg;
+  }
+
+  /* ═══ 玻璃图标按钮 ═══ */
+  .glass-btn {
+    background: var(--glass-bg);
+    backdrop-filter: blur(8px) saturate(var(--glass-saturate));
+    -webkit-backdrop-filter: blur(8px) saturate(var(--glass-saturate));
+    border: 1px solid var(--glass-border);
+    border-radius: calc(var(--radius) * 0.75);
+    transition: all 200ms ease;
+  }
+
+  .glass-btn:hover {
+    background: rgb(255 255 255 / 0.2);
+    border-color: rgb(255 255 255 / 0.5);
+    box-shadow: 0 2px 12px rgb(0 0 0 / 0.06);
+  }
+
+  .dark .glass-btn:hover {
+    background: rgb(255 255 255 / 0.1);
+    border-color: rgb(255 255 255 / 0.2);
+  }
+
+  /* ═══ 玻璃分隔线 ═══ */
+  .glass-divider {
+    background: var(--glass-border);
+    border-color: var(--glass-border);
+    height: 1px;
+    border: none;
+  }
+
+  /* ═══ 玻璃内容层（z-index 管理） ═══ */
+  .glass-content {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   DARK MODE OVERRIDES — 暗色模式组件精调
+   ═══════════════════════════════════════════════════════════════ */
+
+@layer components {
+  /*
+   * 暗色页面背景 — 纯色，无渐变
+   */
+  .dark .glass-bg-page {
+    background-color: hsl(var(--background));
+  }
+
+  /*
+   * 暗色玻璃按钮 — 更深的底色 + 更柔和的 hover
+   */
+  .dark .glass-btn {
+    background: rgb(255 255 255 / 0.06);
+    border-color: rgb(255 255 255 / 0.08);
+  }
+
+  .dark .glass-btn:hover {
+    background: rgb(255 255 255 / 0.10);
+    border-color: rgb(255 255 255 / 0.16);
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.04), 0 4px 16px rgb(0 0 0 / 0.2);
+  }
+
+  /*
+   * 暗色玻璃边缘光 — 降低光晕强度避免过曝
+   */
+  .dark .glass-edge-glow {
+    box-shadow:
+      var(--glass-shadow),
+      0 0 var(--glass-edge-glow-spread) rgb(255 255 255 / 0.03),
+      -1px 0 6px rgb(180 200 255 / 0.04),
+      1px 0 6px rgb(255 180 200 / 0.04);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SHADCN COMPONENT DARK OVERRIDES
+   暗色模式下 shadcn/ui 基础组件的视觉精调
+   ═══════════════════════════════════════════════════════════════ */
+
+@layer base {
+  /* ── Tabs 分段控件 ── */
+  .dark [data-state="inactive"] {
+    color: hsl(var(--muted-foreground));
+  }
+
+  .dark [data-state="active"] {
+    color: hsl(var(--foreground));
+  }
+
+  /*
+   * 暗色 TabsTrigger 修复：
+   * 默认 bg-background(12%) 在暗色下比 TabsList 的 bg-muted(24%) 更暗，
+   * 导致激活标签视觉凹陷。覆盖为 bg-muted，保证激活标签比容器更亮。
+   */
+  .dark [role="tab"][data-state="active"] {
+    background-color: hsl(var(--muted));
+  }
+
+  /* ── Select / Dropdown ── */
+  .dark [data-radix-select-trigger] {
+    background: hsl(var(--secondary));
+    border-color: hsl(var(--border));
+    color: hsl(var(--foreground));
+  }
+
+  .dark [data-radix-select-content] {
+    background: hsl(var(--popover));
+    border-color: hsl(var(--border));
+    box-shadow: 0 4px 24px rgb(0 0 0 / 0.4);
+  }
+
+  .dark [data-radix-select-item] {
+    color: hsl(var(--popover-foreground));
+  }
+
+  .dark [data-radix-select-item][data-highlighted] {
+    background: hsl(var(--accent));
+    color: hsl(var(--accent-foreground));
+  }
+
+  /* ── Slider 滑块 ── */
+  .dark [data-orientation="horizontal"] {
+    background: hsl(var(--secondary));
+  }
+
+  .dark [data-orientation="horizontal"] [data-disabled] {
+    opacity: 0.4;
+  }
+
+  /* ── Dialog 弹窗 ── */
+  .dark [data-radix-dialog-content] {
+    background: hsl(var(--card));
+    border-color: hsl(var(--border));
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.04), 0 16px 48px rgb(0 0 0 / 0.45);
+  }
+
+  .dark [data-radix-dialog-overlay] {
+    background: rgb(0 0 0 / 0.6);
+    backdrop-filter: blur(4px);
+  }
+
+  /* ── Input / Textarea 暗色精调 ── */
+  .dark input[type="text"],
+  .dark input[type="number"],
+  .dark input[type="color"],
+  .dark textarea {
+    background: hsl(var(--secondary));
+    border-color: hsl(var(--border));
+    color: hsl(var(--foreground));
+    caret-color: hsl(var(--primary));
+  }
+
+  .dark input::placeholder,
+  .dark textarea::placeholder {
+    color: hsl(var(--muted-foreground) / 0.7);
+  }
+
+  .dark input:focus-visible,
+  .dark textarea:focus-visible {
+    outline: none;
+    border-color: hsl(var(--ring));
+    box-shadow: 0 0 0 2px hsl(var(--ring) / 0.2);
+  }
+
+  /* ── 数字输入框微调按钮暗色适配 ── */
+  .dark input[type="number"]::-webkit-inner-spin-button,
+  .dark input[type="number"]::-webkit-outer-spin-button {
+    filter: invert(1) opacity(0.5);
+  }
+
+  /* ── 原生 Select 暗色 ── */
+  .dark select {
+    background-color: hsl(var(--secondary));
+    border-color: hsl(var(--border));
+    color: hsl(var(--foreground));
+  }
+
+  /* ── 列表项 hover 态 ── */
+  .dark li[role="option"]:hover,
+  .dark [role="listbox"] [aria-selected="true"] {
+    background: hsl(var(--accent));
+  }
+
+  /* ── 暗色链接 ── */
+  .dark a:not([class]) {
+    color: hsl(var(--primary));
+  }
+
+  .dark a:not([class]):hover {
+    color: hsl(var(--accent-foreground));
+  }
+
+  /* ── 禁用态通用处理 ── */
+  .dark [disabled],
+  .dark [aria-disabled="true"] {
+    opacity: 0.45;
+  }
+}

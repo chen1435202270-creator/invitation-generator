@@ -1,0 +1,7 @@
+{
+  "_comment": "=== Cloudflare Pages 部署配置 ===",
+  "_usage": "在 Cloudflare Pages Dashboard 中: Build command: npm install && npm run build, Output directory: dist",
+
+  "buildCommand": "npm install && npm run build",
+  "outputDirectory": "dist"
+}
