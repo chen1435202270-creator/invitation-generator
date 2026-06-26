@@ -1,6 +1,4 @@
 {
-  "_comment": "=== Vercel 部署配置 === 此文件为可选，Vercel 会自动检测 Vite 项目无需配置。如需自定义，取消下方注释。",
-
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "installCommand": "npm install",
